@@ -8,13 +8,25 @@
 
 ---
 
-## 🚀 快速安装（给第一次用的人）
+## 🚀 快速安装
 
-| 方式 | 一行命令 / 做法 |
-| --- | --- |
-| ⚡ **一行命令（npx skills）** | `npx skills add shixintong-0508/revo-cursor-skin-v2` |
-| 🤖 **让 Agent 自己装** | 把这句话发给 Agent：`请从 https://github.com/shixintong-0508/revo-cursor-skin-v2 安装技能 revo-cursor-skin-v2，目录名保持 revo-cursor-skin-v2 不变` |
-| 🧰 **git clone / 📦 下载 ZIP** | 见下方 [INSTALL.md](INSTALL.md) 的分步教程与各 Agent 技能目录对照表 |
+**方式一 · 一行命令装 SKILL（npx skills，需 Node.js）**
+
+```bash
+npx skills add shixintong-0508/revo-cursor-skin-v2
+```
+
+按提示选择你的 Agent 即可；想直接装到用户级可加 `-g`：
+
+```bash
+npx skills add shixintong-0508/revo-cursor-skin-v2 -g
+```
+
+**方式二 · 直接让 Agent 自己装（复制这句话发给 Agent）**
+
+> 请从 https://github.com/shixintong-0508/revo-cursor-skin-v2 安装技能 revo-cursor-skin-v2，目录名保持 revo-cursor-skin-v2 不变。
+
+**方式三 · git clone / 下载 ZIP**：见下方 [INSTALL.md](INSTALL.md) 的完整分步教程与各 Agent 技能目录对照表。
 
 > 📥 **详细安装教程**（四种安装方式 + 验证、更新、卸载、常见问题）：**[INSTALL.md](INSTALL.md)**
 
@@ -176,12 +188,12 @@ GitHub 上常见的鼠标指针相关项目，大致有三类：
 
 ## 🚀 安装与使用
 
-### 📥 从 GitHub 安装
+### 📥 从 GitHub 安装（四种方式）
 
 | 方式 | 怎么做 |
 | --- | --- |
-| 🤖 **让 Agent 自己装（省事）** | 把这句话发给支持安装技能的 Agent：`请从 https://github.com/shixintong-0508/revo-cursor-skin-v2 安装技能 revo-cursor-skin-v2，目录名保持 revo-cursor-skin-v2 不变` |
 | ⚡ **npx skills（一行命令）** | `npx skills add shixintong-0508/revo-cursor-skin-v2` —— 该 CLI 已能识别到 1 个技能 `revo-cursor-skin-v2`；按提示选择 Agent 与安装范围 |
+| 🤖 **让 Agent 自己装（省事）** | 把这句话发给支持安装技能的 Agent：`请从 https://github.com/shixintong-0508/revo-cursor-skin-v2 安装技能 revo-cursor-skin-v2，目录名保持 revo-cursor-skin-v2 不变` |
 | 🧰 **git clone（通用）** | 见下方分平台命令，目标文件夹名必须是 `revo-cursor-skin-v2` |
 | 📦 **下载 ZIP（不想用 git）** | GitHub 页面 → `Code` → `Download ZIP` → 解压 → 把含 `SKILL.md` 的文件夹命名为 `revo-cursor-skin-v2` → 放进对应 Agent 的技能目录 → 重启 Agent |
 
@@ -195,13 +207,9 @@ GitHub 上常见的鼠标指针相关项目，大致有三类：
 
 > 📌 装好后重启 / 重新加载 Agent，然后直接说需求（如「用 revo-cursor-skin-v2 把这几张图做成一套 12 日系赛璐璐光标」）；Codex 里可用 `$revo-cursor-skin-v2` 调用。
 
-### 🧭 安装之后的用法
+### 🗣️ 装好后怎么用
 
-| 步骤 | 做什么 | 说明 |
-| --- | --- | --- |
-| 1️⃣ | 📁 放入技能目录 | 把本目录放入所使用的 Agent 技能目录，**保持目录名与 `SKILL.md` 的 `name` 一致**（`revo-cursor-skin-v2`） |
-| 2️⃣ | 💬 直接对 Agent 说需求 | 说人话就行，示例见下表 |
-| 3️⃣ | 🧭 Agent 按阅读路径加载文档 | 只加载相关文档：只要普通箭头样稿时只看 `SKILL.md` 与 `workflow.md` 的 master 段；走路线 P 时再读 `enlarge.md` 与 `layered-compose.md` |
+装好的技能会自动按 `SKILL.md` 的阅读路径加载相关文档：只做普通箭头样稿时只看 `SKILL.md` 与 `workflow.md` 的 master 段；走路线 P 时再读 `enlarge.md` 与 `layered-compose.md`。直接对 Agent 说需求即可：
 
 | 场景 | 你可以这样说 |
 | --- | --- |
