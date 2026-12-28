@@ -8,6 +8,18 @@
 
 ---
 
+## 🚀 快速安装（给第一次用的人）
+
+| 方式 | 一行命令 / 做法 |
+| --- | --- |
+| ⚡ **一行命令（npx skills）** | `npx skills add shixintong-0508/revo-cursor-skin-v2` |
+| 🤖 **让 Agent 自己装** | 把这句话发给 Agent：`请从 https://github.com/shixintong-0508/revo-cursor-skin-v2 安装技能 revo-cursor-skin-v2，目录名保持 revo-cursor-skin-v2 不变` |
+| 🧰 **git clone / 📦 下载 ZIP** | 见下方 [INSTALL.md](INSTALL.md) 的分步教程与各 Agent 技能目录对照表 |
+
+> 📥 **详细安装教程**（四种安装方式 + 验证、更新、卸载、常见问题）：**[INSTALL.md](INSTALL.md)**
+
+---
+
 ## ✨ 30 秒了解
 
 | 项目 | 说明 |
@@ -132,6 +144,7 @@ GitHub 上常见的鼠标指针相关项目，大致有三类：
 
 | 路径 | 说明 |
 | --- | --- |
+| [INSTALL.md](INSTALL.md) | **安装教程**：npx skills、Agent 自动安装、git clone、ZIP 四种方式 + 验证 / 更新 / 卸载 / 常见问题 |
 | `SKILL.md` | 技能入口：阅读路径、画风表、箭头设计、核心工作流、硬门禁 G1–G12、安全边界、文件地图 |
 | `references/workflow.md` | 建工程与 `job.json`、Studio 命令、逐张出图与图集行序、验收修复、可选宣传图、Win 11 装机经验 |
 | `references/enlarge.md` | 人物放大与残缺修复：失败路线、17 枚映射、徽章窗、路线 P 算法、路线 R 提示词骨架 |

@@ -12,6 +12,7 @@
 - `README.md` 新增「为什么选它（和同类方案的差异）」与英文 Why 段：按 16 画风、原创箭头设计、17 角色全规格、固定画布分层合成、可验证 QA、六件套交付与内置合规整理差异点，并注明适用边界。
 - `README.md` 结构改版：加入 30 秒速览、16 种画风速览、两条人物路线、17 枚光标规格、六件套交付物、质量与验收速览等表格，全篇补充 emoji 分区与要点标记。
 - 中文显示名改为「鼠标光标个性化定制程序」：同步更新 `README.md`、`SKILL.md`、`agents/openai.yaml`、`assets/studio.html`、`assets/CursorSetup.cs` 与 `assets/使用说明.txt`。
+- 新增 `INSTALL.md` 安装教程（npx skills / Agent 自动安装 / git clone / ZIP + 验证 / 更新 / 卸载 / 常见问题），并在 `README.md` 首屏加「🚀 快速安装」入口。
 
 ## 更早
 
