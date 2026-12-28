@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>{{ROLE}} · 竞品清爽风封面</title>
+<!--
+  用法：把 {{...}} 全部替换；body 的 class 选 theme-warm（暖色系：象牙白/深褐/暖金）或 theme-cool（冷色系：天蓝白/墨蓝/宝蓝）。
+  替换项：{{ROLE}} {{ROLE_LINE1}} {{ROLE_LINE2}} {{KICKER}} {{SUBTITLE}} {{DESC}} {{FOOT_LEFT}} {{PAGE}} {{HERO_PNG}}
+  也可把 {{SUBTITLE}} 写成：水彩贴纸<i>·</i>17 枚光标<i>·</i>4 组动画
+  数字口径：17 枚光标 / 4 组动画 / 5 档尺寸（不要写竞品的 15 枚 / 10 档）
+  标题一行最多约 7 个全角字符 @116–118px；超了就减字号，不要让它折行。
+-->
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1200px;height:1600px;overflow:hidden}
+  body{font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;position:relative;color:var(--ink)}
+  body.theme-warm{
+    --ink:#2B1D15; --accent:#B47A1C; --kicker:#B07E26; --sub-ink:#3C2A1C; --desc:#7C6347;
+    --foot-ink:#4A3428; --pill-ink:#2B1D15; --dot:#E2D2B4;
+    background:linear-gradient(176deg,#FDF9F1 0%,#F7EEDC 42%,#EFE0C4 78%,#E7D4B0 100%);
+  }
+  body.theme-cool{
+    --ink:#141A3A; --accent:#233E9E; --kicker:#2C4FB0; --sub-ink:#141A3A; --desc:#42527C;
+    --foot-ink:#23305E; --pill-ink:#141A3A; --dot:#C9D8F4;
+    background:linear-gradient(176deg,#FAFCFF 0%,#E9F2FF 42%,#D4E4FF 78%,#C2D8FF 100%);
+  }
+  .wash{position:absolute;inset:0;background:
+    radial-gradient(560px 440px at 90% 6%, var(--glow,rgba(120,170,255,.30)), transparent 70%),
+    radial-gradient(620px 520px at 4% 98%, var(--glow2,rgba(36,57,158,.14)), transparent 70%)}
+  body.theme-warm{--glow:rgba(217,164,65,.22); --glow2:rgba(139,106,74,.16)}
+  .page{position:absolute;inset:0;padding:74px 86px 0;z-index:2}
+  .kicker{font-size:24px;letter-spacing:5px;font-weight:800;color:var(--kicker);font-family:"Bahnschrift","Microsoft YaHei UI",sans-serif}
+  h1{margin-top:30px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+  h1 .l1{display:block;font-size:116px;line-height:1.12;color:var(--ink)}
+  h1 .l2{display:block;font-size:116px;line-height:1.12;color:var(--accent)}
+  .bar{width:566px;height:16px;border-radius:8px;background:linear-gradient(90deg,#F2CB62,#E3AE45);margin-top:10px}
+  .sub{margin-top:30px;font-size:47px;font-weight:900;color:var(--sub-ink);letter-spacing:1px}
+  .sub i{font-style:normal;color:var(--kicker);margin:0 10px}
+  .desc{margin-top:14px;font-size:30px;color:var(--desc);letter-spacing:.5px}
+  .hero{position:absolute;left:50%;top:655px;width:625px;transform:translateX(-50%) rotate(-6deg);z-index:1;
+    filter:drop-shadow(0 30px 30px rgba(30,40,90,.25))}
+  .spark{position:absolute;z-index:1;opacity:.9}
+  .sp1{left:120px;top:700px;width:64px}.sp2{right:130px;top:880px;width:48px}
+  .sp3{right:210px;top:640px;width:30px}.sp4{left:190px;top:1110px;width:34px}
+  .pills{position:absolute;left:0;right:0;bottom:168px;display:flex;justify-content:center;gap:22px;z-index:3}
+  .pill{display:flex;align-items:center;gap:12px;background:#FFFFFF;border-radius:999px;padding:18px 34px;
+    box-shadow:0 10px 22px rgba(30,50,120,.12);font-size:33px;font-weight:900;color:var(--pill-ink);letter-spacing:.5px}
+  .pill b{display:inline-block;width:20px;height:20px;border-radius:50%;background:#E9B23C}
+  footer{position:absolute;left:86px;right:86px;bottom:0;height:128px;display:flex;align-items:center;justify-content:space-between;z-index:3}
+  footer::before{content:"";position:absolute;left:0;right:0;top:0;height:1.5px;background:rgba(90,90,110,.22)}
+  footer .fl{font-size:27px;font-weight:800;color:var(--foot-ink);letter-spacing:1px}
+  footer .dots{display:flex;gap:12px;align-items:center;position:absolute;left:50%;transform:translateX(-50%)}
+  footer .dots i{width:12px;height:12px;border-radius:50%;background:var(--dot);display:block}
+  footer .dots i.on{width:26px;border-radius:8px;background:#D9A441}
+  footer .fr{font-size:30px;font-weight:900;color:var(--accent);font-family:"Bahnschrift","Microsoft YaHei UI",sans-serif;letter-spacing:1px}
+</style>
+</head>
+<body class="theme-cool">
+<div class="wash"></div>
+<div class="page">
+  <div class="kicker">{{KICKER}}</div>
+  <h1><span class="l1">{{ROLE_LINE1}}</span><span class="l2">{{ROLE_LINE2}}</span></h1>
+  <div class="bar"></div>
+  <div class="sub">{{SUBTITLE}}</div>
+  <div class="desc">{{DESC}}</div>
+</div>
+<svg class="spark sp1" viewBox="0 0 64 64"><path d="M32 2 L39 25 L62 32 L39 39 L32 62 L25 39 L2 32 L25 25 Z" fill="#8FB8FF"/></svg>
+<svg class="spark sp2" viewBox="0 0 64 64"><path d="M32 2 L39 25 L62 32 L39 39 L32 62 L25 39 L2 32 L25 25 Z" fill="#E9BC5A"/></svg>
+<svg class="spark sp3" viewBox="0 0 64 64"><path d="M32 2 L39 25 L62 32 L39 39 L32 62 L25 39 L2 32 L25 25 Z" fill="#B7D1FF"/></svg>
+<svg class="spark sp4" viewBox="0 0 64 64"><path d="M32 2 L39 25 L62 32 L39 39 L32 62 L25 39 L2 32 L25 25 Z" fill="#8FB8FF"/></svg>
+<img class="hero" src="{{HERO_PNG}}" alt="">
+<div class="pills">
+  <div class="pill"><b></b>17 枚光标</div>
+  <div class="pill"><b></b>4 组动画</div>
+  <div class="pill"><b></b>5 档尺寸</div>
+</div>
+<footer>
+  <div class="fl">{{FOOT_LEFT}}</div>
+  <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="fr">{{PAGE}}</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>{{ROLE}} · 撞色大字报封面</title>
+<!-- 替换：{{ROLE_THEME}}（theme-warm / theme-cool）、{{KICKER_LEFT}}、{{LINE1}}、{{LINE2}}、{{TAG}}、{{HERO_PNG}}、{{FOOT_LEFT}}、{{FOOT_RIGHT}} -->
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1200px;height:1600px;overflow:hidden}
+  body{font-family:"Noto Sans SC","Microsoft YaHei UI",sans-serif;color:var(--fg);position:relative}
+  body.theme-warm{--fg:#FFF4E0;--a:#F2C14E;--sub:#E9CFA4;--dim:#B99464;--bg:radial-gradient(900px 760px at 68% 62%, #4A2E1D 0%, #2C1A10 52%, #190E08 100%);--tag-ink:#2A1A10}
+  body.theme-cool{--fg:#F4F8FF;--a:#FFD35C;--sub:#C9DCFF;--dim:#9FB8EE;--bg:radial-gradient(900px 760px at 70% 64%, #3F6BE0 0%, #20358F 48%, #0F1A52 100%);--tag-ink:#14205A}
+  body{background:var(--bg)}
+  .top{position:absolute;left:82px;right:82px;top:66px;display:flex;justify-content:space-between;align-items:center;z-index:4}
+  .top .brand{display:flex;align-items:center;gap:14px;font-size:27px;font-weight:700;color:var(--sub);letter-spacing:2px}
+  .top .brand b{width:16px;height:16px;border-radius:50%;background:var(--a);display:block}
+  .top .vol{font-family:"Bahnschrift",sans-serif;font-size:26px;letter-spacing:4px;color:var(--dim)}
+  h1{position:absolute;left:78px;top:176px;z-index:3;font-family:"Noto Sans SC Black","Noto Sans SC",sans-serif;font-weight:900;font-size:172px;line-height:1.12;letter-spacing:1px;white-space:nowrap}
+  h1 .a{display:block;color:var(--fg);text-shadow:0 6px 0 rgba(0,0,0,.28)}
+  h1 .b{display:block;color:var(--a);text-shadow:0 6px 0 rgba(0,0,0,.28)}
+  .tag{position:absolute;left:84px;top:592px;z-index:4;display:inline-block;background:var(--a);color:var(--tag-ink);font-size:34px;font-weight:900;padding:16px 34px;border-radius:14px;letter-spacing:1px;transform:rotate(-2.4deg);box-shadow:0 10px 0 rgba(0,0,0,.3)}
+  .hero{position:absolute;right:-12px;bottom:128px;width:700px;transform:rotate(9deg);z-index:2;filter:drop-shadow(0 36px 34px rgba(0,0,0,.5))}
+  .seal{position:absolute;left:78px;bottom:186px;width:250px;height:250px;border-radius:50%;z-index:4;background:radial-gradient(circle at 36% 30%, #FFE08A, #EBB037 62%, #C98C1E 100%);color:#2A1A10;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-11deg);box-shadow:0 14px 26px rgba(0,0,0,.4), inset 0 0 0 8px rgba(255,244,214,.45)}
+  .seal .n{font-size:96px;font-weight:900;line-height:1;font-family:"Noto Sans SC Black","Noto Sans SC",sans-serif}
+  .seal .t{font-size:34px;font-weight:900;letter-spacing:4px;margin-top:6px}
+  .seal::after{content:"";position:absolute;inset:14px;border-radius:50%;border:3px dashed rgba(42,26,16,.38)}
+  footer{position:absolute;left:82px;right:82px;bottom:56px;display:flex;justify-content:space-between;align-items:center;z-index:4;border-top:2px solid rgba(242,193,78,.35);padding-top:24px}
+  footer .l{font-size:28px;font-weight:700;color:var(--sub);letter-spacing:1px}
+  footer .r{font-size:25px;color:var(--dim);letter-spacing:1px}
+</style>
+</head>
+<body class="{{ROLE_THEME}}">
+<div class="top"><div class="brand"><b></b>{{KICKER_LEFT}}</div><div class="vol">VOL.01 / DESKTOP CURSOR</div></div>
+<h1><span class="a">{{LINE1}}</span><span class="b">{{LINE2}}</span></h1>
+<div class="tag">{{TAG}}</div>
+<img class="hero" src="{{HERO_PNG}}" alt="">
+<div class="seal"><div class="n">17</div><div class="t">枚光标</div></div>
+<footer><div class="l">{{FOOT_LEFT}}</div><div class="r">{{FOOT_RIGHT}}</div></footer>
+</body>
+</html>

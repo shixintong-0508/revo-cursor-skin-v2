@@ -1,0 +1,16 @@
+# 构建与运行时产物
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+Studio.exe
+node_modules/
+*.log
+
+# 本地工程 / 交付产物（不要提交）
+run-*/
+promo-*/
+交付_*/
+封面设计/
+*.zip

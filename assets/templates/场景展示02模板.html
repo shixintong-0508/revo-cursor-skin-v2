@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>示例角色 · 场景展示 02</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1440px; overflow: hidden; }
+  body {
+    font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    color: #2B2019;
+    background:
+      radial-gradient(520px 380px at 90% 4%, rgba(217,164,65,.18), transparent 70%),
+      radial-gradient(620px 460px at 2% 98%, rgba(139,106,74,.12), transparent 70%),
+      #FAF4E9;
+    position: relative;
+  }
+  .page { position: absolute; inset: 0; padding: 56px 64px 0 64px; }
+  .kicker { font-size: 22px; letter-spacing: 3px; color: #B4862E; font-weight: 700; }
+  h1 { margin-top: 8px; font-size: 60px; line-height: 1.06; font-weight: 900; letter-spacing: 1px; }
+  .sub { margin-top: 12px; font-size: 27px; color: #7A6A58; letter-spacing: .5px; }
+  .rule { margin-top: 20px; height: 2px; background: linear-gradient(90deg, #D8C6A6, rgba(216,198,166,0)); }
+
+  .hero { position: absolute; right: 40px; top: 24px; width: 232px; transform: rotate(-4deg); filter: drop-shadow(0 10px 14px rgba(74,52,40,.22)); }
+  .hero img { width: 100%; display: block; }
+
+  .grid { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .card { background: #FFFDF8; border: 2px solid #E9DDC6; border-radius: 24px; padding: 20px 22px 20px; box-shadow: 0 8px 20px rgba(74,52,40,.07); height: 344px; display: flex; flex-direction: column; }
+  .t { font-size: 30px; font-weight: 900; color: #2B2019; line-height: 1.15; }
+  .tag { margin-top: 4px; font-size: 21px; color: #8A7660; font-weight: 600; }
+  .win { margin-top: 10px; flex: 1; border: 2px solid #EADFCB; border-radius: 16px; background: #FFFBF3; overflow: hidden; display: flex; flex-direction: column; }
+  .bar { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: #FBF2E2; border-bottom: 2px solid #EFE3CE; flex: 0 0 auto; }
+  .bar .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .bar .d1 { background: #D9A441; } .bar .d2 { background: #E4C37A; } .bar .d3 { background: #D8CBB6; }
+  .bar .ttl { margin-left: 8px; font-size: 19px; font-weight: 700; color: #6B5B4B; }
+  .winbody { flex: 1; padding: 14px 18px; position: relative; }
+
+  /* 1 整理文件 */
+  .prog-label { font-size: 23px; font-weight: 800; color: #3A2C22; }
+  .track { margin-top: 14px; height: 20px; border-radius: 10px; background: #F0E4CD; overflow: hidden; width: 74%; }
+  .fill { width: 68%; height: 100%; border-radius: 10px; background: linear-gradient(90deg, #E4B85A, #C8922E); }
+  .pct { margin-top: 12px; font-size: 19px; color: #8A7660; }
+  .c-wait { position: absolute; right: 8px; top: 26px; width: 118px; filter: drop-shadow(0 6px 8px rgba(74,52,40,.22)); transform: rotate(-6deg); }
+
+  /* 2 准星定位 */
+  .canvas { position: absolute; inset: 12px 16px; border-radius: 10px;
+    background-image: linear-gradient(#F3E8D3 1px, transparent 1px), linear-gradient(90deg, #F3E8D3 1px, transparent 1px);
+    background-size: 28px 28px; background-position: -1px -1px; border: 1.5px solid #EFE3CE; }
+  .selbox { position: absolute; left: 50%; top: 50%; width: 168px; height: 112px; transform: translate(-50%, -50%); border: 3px dashed #C8922E; border-radius: 6px; background: rgba(217,164,65,.10); }
+  .c-cross { position: absolute; left: 50%; top: 50%; width: 112px; transform: translate(-50%, -50%); filter: drop-shadow(0 5px 7px rgba(74,52,40,.22)); }
+
+  /* 3 随手记一笔 */
+  .c-pen { position: absolute; right: 20px; top: 30px; width: 118px; transform: rotate(-8deg); filter: drop-shadow(0 6px 8px rgba(74,52,40,.22)); }
+  .stroke { position: absolute; left: 12px; top: 46px; }
+
+  /* 4 调整窗口 */
+  .workwin { position: absolute; left: 18px; right: 96px; top: 26px; bottom: 30px; border: 3px solid #B08A54; border-radius: 4px; background: #FFFDF8; box-shadow: 4px 5px 0 rgba(176,138,84,.16); }
+  .c-diag { position: absolute; right: 14px; bottom: 12px; width: 116px; transform: rotate(-4deg); filter: drop-shadow(0 6px 8px rgba(74,52,40,.22)); }
+
+  /* 5 移动便签 */
+  .sticky { position: absolute; left: 22px; top: 22px; width: 182px; height: 112px; background: #FBEFA9; border-radius: 4px; box-shadow: 3px 4px 0 rgba(176,138,84,.18); padding: 14px 14px; font-size: 23px; font-weight: 900; color: #4A3428; line-height: 1.35; transform: rotate(-2deg); }
+  .c-move { position: absolute; right: 34px; top: 50px; width: 124px; transform: rotate(-3deg); filter: drop-shadow(0 6px 8px rgba(74,52,40,.22)); }
+
+  /* 6 暂时点不了 */
+  .disabled { position: absolute; left: 18px; right: 18px; top: 50%; transform: translateY(-50%); background: #EFE9DE; color: #9A8E7E; font-size: 24px; font-weight: 800; text-align: center; padding: 20px 0; border-radius: 12px; }
+  .c-no { position: absolute; right: 42px; top: 26px; width: 118px; transform: rotate(4deg); filter: drop-shadow(0 6px 8px rgba(74,52,40,.22)); }
+
+  footer { position: absolute; left: 64px; right: 64px; bottom: 30px; display: flex; justify-content: space-between; align-items: center; font-size: 19px; color: #8F7F6B; }
+  footer b { color: #B4862E; letter-spacing: 2px; font-size: 20px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="kicker">CURSOR COLLECTION ／ 示例角色</div>
+  <h1>从等待到拖动，都有小模样</h1>
+  <div class="sub">编辑、整理与窗口调整，也能拥有主题指针</div>
+  <div class="rule"></div>
+  <div class="hero"><img src="../交付_示例角色_水彩贴纸风/示例角色-水彩贴纸风-光标套装/01-水彩贴纸风/透明图片/14-候选选择-UpArrow.png" alt=""></div>
+
+  <div class="grid">
+    <!-- 1 整理文件 -->
+    <div class="card">
+      <div class="t">整理文件</div>
+      <div class="tag">等待 / 运行中</div>
+      <div class="win">
+        <div class="bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="ttl">正在整理今日灵感</span></div>
+        <div class="winbody">
+          <div class="prog-label">文件处理中…</div>
+          <div class="track"><div class="fill"></div></div>
+          <div class="pct">进度示意 68%</div>
+          <img class="c-wait" src="../交付_示例角色_水彩贴纸风/示例角色-水彩贴纸风-光标套装/01-水彩贴纸风/透明图片/04-忙碌-Wait.png" alt="">
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 准星定位 -->
+    <div class="card">
+      <div class="t">准星定位</div>
+      <div class="tag">选区 / 对齐</div>
+      <div class="win">
+        <div class="bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="ttl">灵感画板</span></div>
+        <div class="winbody">
+          <div class="canvas"><div class="selbox"></div></div>
+          <img class="c-cross" src="../交付_示例角色_水彩贴纸风/示例角色-水彩贴纸风-光标套装/01-水彩贴纸风/透明图片/05-精确选择-Crosshair.png" alt="">
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 随手记一笔 -->
+    <div class="card">
+      <div class="t">随手记一笔</div>
+      <div class="tag">手写 / 画圆</div>
+      <div class="win">
+        <div class="bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="ttl">今日涂鸦</span></div>
+        <div class="winbody">
+          <svg class="stroke" width="330" height="150" viewBox="0 0 330 150"><path d="M8 96 C 52 30, 92 26, 118 76 S 170 132, 208 84 S 256 40, 300 70" fill="none" stroke="#C8922E" stroke-width="6" stroke-linecap="round"/></svg>
+          <img class="c-pen" src="../交付_示例角色_水彩贴纸风/示例角色-水彩贴纸风-光标套装/01-水彩贴纸风/透明图片/07-手写输入-Pen.png" alt="">
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 调整窗口 -->
+    <div class="card">
+      <div class="t">调整窗口</div>
+      <div class="tag">水平 / 垂直 / 斜向</div>
+      <div class="win">
+        <div class="bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="ttl">工作窗口</span></div>
+        <div class="winbody">
+          <div class="workwin"></div>
+          <img class="c-diag" src="../交付_示例角色_水彩贴纸风/示例角色-水彩贴纸风-光标套装/01-水彩贴纸风/透明图片/12-对角调整二-SizeNESW.png" alt="">
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 移动便签 -->
+    <div class="card">
+      <div class="t">移动便签</div>
+      <div class="tag">拖拽 / 移动</div>
+      <div class="win">
+        <div class="bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="ttl">灵感便签</span></div>
+        <div class="winbody">
+          <div class="sticky">换个位置，<br>灵感就来了</div>
+          <img class="c-move" src="../交付_示例角色_水彩贴纸风/示例角色-水彩贴纸风-光标套装/01-水彩贴纸风/透明图片/13-移动-SizeAll.png" alt="">
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 暂时点不了 -->
+    <div class="card">
+      <div class="t">暂时点不了</div>
+      <div class="tag">不可用 / 禁止</div>
+      <div class="win">
+        <div class="bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="ttl">当前操作</span></div>
+        <div class="winbody">
+          <div class="disabled" style="right:104px;">此操作暂不可用</div>
+          <img class="c-no" src="../交付_示例角色_水彩贴纸风/示例角色-水彩贴纸风-光标套装/01-水彩贴纸风/透明图片/08-不可用-No.png" alt="">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>场景为排版示意 · 指针放大展示，实际大小以系统设置为准</span>
+  <b>示例角色 ／ 02</b>
+</footer>
+</body>
+</html>

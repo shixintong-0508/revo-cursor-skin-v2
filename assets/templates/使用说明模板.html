@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>示例角色 · 使用说明</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1440px; overflow: hidden; }
+  body {
+    font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    color: #2B2019;
+    background:
+      radial-gradient(520px 380px at 88% 6%, rgba(217,164,65,.16), transparent 70%),
+      radial-gradient(620px 460px at 4% 96%, rgba(139,106,74,.10), transparent 70%),
+      #FAF4E9;
+    position: relative;
+  }
+  .page { position: absolute; inset: 0; padding: 60px 68px 0 68px; }
+
+  /* 顶部标题区 */
+  .kicker { font-size: 22px; letter-spacing: 3px; color: #B4862E; font-weight: 700; }
+  h1 { margin-top: 10px; font-size: 72px; line-height: 1.06; font-weight: 900; letter-spacing: 1px; color: #2B2019; }
+  .sub { margin-top: 12px; font-size: 27px; color: #7A6A58; letter-spacing: 1px; }
+  .rule { margin-top: 22px; height: 2px; background: linear-gradient(90deg, #D8C6A6, rgba(216,198,166,0)); }
+
+  .hero { position: absolute; right: 34px; top: 26px; width: 300px; transform: rotate(-4deg); filter: drop-shadow(0 10px 14px rgba(74,52,40,.22)); }
+  .hero img { width: 100%; display: block; }
+
+  /* 步骤 */
+  .steps { margin-top: 30px; display: flex; flex-direction: column; gap: 22px; }
+  .step { display: flex; gap: 20px; }
+  .num {
+    flex: 0 0 58px; width: 58px; height: 58px; border-radius: 50%;
+    background: linear-gradient(160deg, #E9BC5A, #C8922E);
+    color: #fff; font-size: 25px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 0 #A57822, 0 8px 14px rgba(165,120,34,.25);
+    margin-top: 4px; font-family: "Bahnschrift", "Microsoft YaHei", sans-serif; letter-spacing: .5px;
+  }
+  .body { flex: 1; min-width: 0; }
+  .t { font-size: 34px; font-weight: 900; line-height: 1.2; color: #2B2019; }
+  .d { margin-top: 6px; font-size: 23px; line-height: 1.5; color: #6B5B4B; }
+
+  .card {
+    margin-top: 12px; background: #FFFDF8; border: 2px solid #E6DAC2; border-radius: 18px;
+    padding: 16px 20px; box-shadow: 0 6px 16px rgba(74,52,40,.06);
+  }
+  .card .cap { font-size: 20px; color: #6B5B4B; margin-bottom: 8px; }
+  .card .cap b { color: #2B2019; }
+
+  .row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; font-size: 24px; font-weight: 700; color: #2B2019; }
+  .row + .row { margin-top: 6px; }
+  .row.hl { background: #FFF1D2; border: 2px solid #DFA52E; box-shadow: 0 0 0 4px rgba(223,165,46,.14); }
+  .row svg { flex: 0 0 auto; }
+  .foot { font-size: 17px; color: #9C8E7C; margin-top: 10px; }
+
+  .exe { display: inline-block; font-size: 27px; font-weight: 900; color: #2B2019; padding: 13px 20px; border-radius: 12px; background: #FFFDF8; border: 2px solid #E6DAC2; box-shadow: 0 6px 16px rgba(74,52,40,.06); }
+
+  .ok { background: #EDF6E6; border: 2px solid #B7D9A4; color: #2C5A34; border-radius: 16px; padding: 16px 20px; margin-top: 12px; font-size: 26px; font-weight: 800; line-height: 1.4; }
+  .ok small { display: block; margin-top: 6px; font-size: 20px; font-weight: 500; color: #4E7A55; }
+
+  .annot { position: absolute; right: 26px; bottom: 8px; text-align: right; color: #C4472B; font-weight: 900; font-size: 23px; letter-spacing: 1px; line-height: 1.15; }
+  .annot svg { display: block; margin: 2px 0 0 auto; }
+
+  /* 页脚 */
+  footer { position: absolute; left: 68px; right: 68px; bottom: 34px; }
+  footer .tip { background: rgba(217,164,65,.12); border-left: 6px solid #D9A441; border-radius: 0 12px 12px 0; padding: 12px 18px; font-size: 20px; line-height: 1.5; color: #5A4634; }
+  footer .tip b { color: #2B2019; }
+  footer .meta { margin-top: 14px; display: flex; justify-content: space-between; font-size: 18px; color: #8F7F6B; letter-spacing: .5px; }
+  footer .meta b { color: #B4862E; letter-spacing: 2px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="kicker">CURSOR COLLECTION ／ 示例角色</div>
+  <h1>如何替换与恢复指针</h1>
+  <div class="sub">Windows 使用说明</div>
+  <div class="rule"></div>
+
+  <div class="hero">
+    <img src="../交付_示例角色_水彩贴纸风/示例角色-水彩贴纸风-光标套装/01-水彩贴纸风/透明图片/01-正常选择-Arrow.png" alt="">
+  </div>
+
+  <div class="steps">
+    <!-- 01 -->
+    <div class="step">
+      <div class="num">01</div>
+      <div class="body">
+        <div class="t">先把文件解压到电脑</div>
+        <div class="d">右键压缩包选“全部解压缩”，打开同名文件夹，再进入「01-水彩贴纸风」。</div>
+        <div class="card" style="position:relative; padding-bottom: 92px;">
+          <div class="cap">压缩包：示例角色-水彩贴纸风-光标套装.zip → 解压后文件夹：<b>01-水彩贴纸风</b></div>
+          <div class="row">
+            <svg width="26" height="30" viewBox="0 0 26 30"><rect x="2" y="1" width="22" height="28" rx="3" fill="#fff" stroke="#8B6A4A" stroke-width="2"/><path d="M6 9h14M6 15h14M6 21h9" stroke="#B4862E" stroke-width="2" stroke-linecap="round"/></svg>
+            使用说明.txt
+          </div>
+          <div class="row">
+            <svg width="26" height="30" viewBox="0 0 26 30"><rect x="2" y="1" width="22" height="28" rx="3" fill="#fff" stroke="#8B6A4A" stroke-width="2"/><path d="M7 4l12 10-5 1 3 6-3 1-3-6-4 4z" fill="#4A3428"/></svg>
+            一键还原.exe
+          </div>
+          <div class="row hl">
+            <svg width="26" height="30" viewBox="0 0 26 30"><rect x="2" y="1" width="22" height="28" rx="3" fill="#fff" stroke="#8B6A4A" stroke-width="2"/><path d="M7 4l12 10-5 1 3 6-3 1-3-6-4 4z" fill="#4A3428"/></svg>
+            一键安装.exe
+          </div>
+          <div class="foot">仅示意主要文件，以实际解压内容为准。</div>
+          <div class="annot">
+            双击一键安装
+            <svg width="96" height="58" viewBox="0 0 96 58"><path d="M90 52 C 74 52, 62 42, 56 22" fill="none" stroke="#C4472B" stroke-width="4" stroke-linecap="round"/><path d="M54 32 L55 19 L67 24" fill="none" stroke="#C4472B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 -->
+    <div class="step">
+      <div class="num">02</div>
+      <div class="body">
+        <div class="t">双击这个安装程序</div>
+        <div class="d">不用逐个选择指针，程序会先备份原方案，再应用整套。</div>
+        <div class="exe">一键安装.exe</div>
+      </div>
+    </div>
+
+    <!-- 03 -->
+    <div class="step">
+      <div class="num">03</div>
+      <div class="body">
+        <div class="t">看到成功提示，就完成啦</div>
+        <div class="ok">已应用 17 枚光标，并在鼠标属性的方案列表加入本套名称。
+          <small>要恢复首次安装前的光标，请双击任意套装中的“一键还原”。<br>方案名称：示例角色 · 玄金礼装 · 01-水彩贴纸风（鼠标属性 → 指针 → 方案 中可见）</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 -->
+    <div class="step">
+      <div class="num">04</div>
+      <div class="body">
+        <div class="t">想恢复？双击还原程序</div>
+        <div class="d">恢复安装前备份的鼠标方案，还原提示：已还原首次安装前的 17 项光标设置。</div>
+        <div class="exe">一键还原.exe</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="tip"><b>小贴士：</b>在 Win11「设置 → 辅助功能 → 鼠标指针和触控」里改过指针大小或颜色后，系统会把方案重置回默认；重新双击一次「一键安装.exe」即可恢复。</div>
+  <div class="meta">
+    <span>适用于 Windows 10 / 11（需 .NET Framework 4.x）· 已打开的“鼠标属性”窗口请先关闭再重开<br>程序未数字签名，系统可能提示确认；主程序内置全部指针，无需联网</span>
+    <b>示例角色<br>01</b>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>{{ROLE}} · 编辑杂志页封面</title>
+<!-- 替换：{{ROLE_THEME}}（theme-warm / theme-cool）、{{ROLE}}、{{KICKER_TAG}}、{{DECK}}、{{LEDE_LINES}}、{{HERO_PNG}}、{{CARD1_PNG}} {{CARD1_NO}} {{CARD1_NAME}} / {{CARD2_*}} / {{CARD3_*}}
+     三张小卡建议固定为 06 文本选择 / 07 手写输入 / 15 链接选择。 -->
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1200px;height:1600px;overflow:hidden}
+  body{font-family:"Noto Serif SC","Microsoft YaHei UI",serif;position:relative;color:var(--ink);background:var(--paper)}
+  body.theme-warm{--ink:#221913;--paper:#F5F1E8;--accent:#B07E26;--muted:#6E5A44}
+  body.theme-cool{--ink:#141A3A;--paper:#F2F5FB;--accent:#24399E;--muted:#46557F}
+  .paper{position:absolute;inset:0;background:radial-gradient(700px 520px at 88% 12%, rgba(120,140,200,.16), transparent 70%),radial-gradient(620px 500px at 4% 92%, rgba(100,80,50,.10), transparent 70%)}
+  .frame{position:absolute;inset:36px;border:2.5px solid var(--ink);z-index:5;pointer-events:none}
+  .inner{position:absolute;left:92px;right:92px;top:88px;bottom:88px;z-index:3}
+  .mast{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2.5px solid var(--ink);padding-bottom:16px}
+  .mast .m1{font-family:"Bahnschrift",sans-serif;font-size:26px;letter-spacing:5px;font-weight:700}
+  .mast .m2{font-size:26px;letter-spacing:2px;font-weight:600;color:var(--muted)}
+  .mast .m3{font-family:"Bahnschrift",sans-serif;font-size:26px;letter-spacing:3px;color:var(--accent);font-weight:700}
+  .kicker{margin-top:46px;font-size:32px;letter-spacing:6px;color:var(--accent);font-weight:700}
+  .kicker span{display:inline-block;border:2px solid var(--accent);padding:2px 14px;margin-left:14px;font-size:26px;letter-spacing:3px;transform:translateY(-4px)}
+  h1{margin-top:10px;font-family:"Noto Serif SC Black","Noto Serif SC",serif;font-weight:900;font-size:196px;line-height:1.08;letter-spacing:6px;color:var(--ink);white-space:nowrap}
+  .deck{margin-top:18px;font-size:52px;line-height:1.45;font-weight:600;color:var(--ink);letter-spacing:1px}
+  .deck em{font-style:normal;color:var(--accent)}
+  .hero{position:absolute;right:-140px;top:600px;width:640px;transform:rotate(-5deg);z-index:2;filter:drop-shadow(0 26px 24px rgba(40,45,90,.28))}
+  .lede{position:absolute;left:0;top:640px;width:470px;font-size:30px;line-height:1.85;color:var(--muted);font-weight:500}
+  .lede b{color:var(--ink);font-weight:800}
+  .row{position:absolute;left:0;right:0;bottom:96px;display:flex;gap:26px;align-items:flex-end;z-index:4}
+  .card{width:226px;height:246px;background:#FFFFFF;border:2px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:8px 8px 0 var(--ink)}
+  .card img{width:150px;height:150px;object-fit:contain}
+  .card .no{font-family:"Bahnschrift",sans-serif;font-size:22px;color:var(--accent);font-weight:700;letter-spacing:1px}
+  .card .nm{font-size:25px;font-weight:700;letter-spacing:1px}
+  .spacer{flex:1}
+  .spec{text-align:right;padding-bottom:6px}
+  .spec .s1{font-family:"Noto Serif SC Black","Noto Serif SC",serif;font-size:46px;font-weight:900;line-height:1.2;color:var(--ink)}
+  .spec .s2{font-size:26px;color:var(--muted);margin-top:10px;letter-spacing:1px;white-space:nowrap}
+</style>
+</head>
+<body class="{{ROLE_THEME}}">
+<div class="paper"></div><div class="frame"></div>
+<div class="inner">
+  <div class="mast"><span class="m1">DESKTOP CURSOR JOURNAL</span><span class="m2">桌面指针 · 水彩贴纸特辑</span><span class="m3">NO.01 — 2026</span></div>
+  <div class="kicker">本期封面<span>{{KICKER_TAG}}</span></div>
+  <h1>{{ROLE}}</h1>
+  <div class="deck">{{DECK}}</div>
+  <div class="lede">{{LEDE_LINES}}</div>
+  <img class="hero" src="{{HERO_PNG}}" alt="">
+  <div class="row">
+    <div class="card"><img src="{{CARD1_PNG}}" alt=""><span class="no">{{CARD1_NO}}</span><span class="nm">{{CARD1_NAME}}</span></div>
+    <div class="card"><img src="{{CARD2_PNG}}" alt=""><span class="no">{{CARD2_NO}}</span><span class="nm">{{CARD2_NAME}}</span></div>
+    <div class="card"><img src="{{CARD3_PNG}}" alt=""><span class="no">{{CARD3_NO}}</span><span class="nm">{{CARD3_NAME}}</span></div>
+    <div class="spacer"></div>
+    <div class="spec"><div class="s1">17 枚光标</div><div class="s2">13 静态 + 4 动态 · 上限 128 像素</div></div>
+  </div>
+</div>
+</body>
+</html>
