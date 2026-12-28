@@ -163,6 +163,27 @@ GitHub 上常见的鼠标指针相关项目，大致有三类：
 
 ## 🚀 安装与使用
 
+### 📥 从 GitHub 安装
+
+| 方式 | 怎么做 |
+| --- | --- |
+| 🤖 **让 Agent 自己装（省事）** | 把这句话发给支持安装技能的 Agent：`请从 https://github.com/shixintong-0508/revo-cursor-skin-v2 安装技能 revo-cursor-skin-v2，目录名保持 revo-cursor-skin-v2 不变` |
+| ⚡ **npx skills（一行命令）** | `npx skills add shixintong-0508/revo-cursor-skin-v2` —— 该 CLI 已能识别到 1 个技能 `revo-cursor-skin-v2`；按提示选择 Agent 与安装范围 |
+| 🧰 **git clone（通用）** | 见下方分平台命令，目标文件夹名必须是 `revo-cursor-skin-v2` |
+| 📦 **下载 ZIP（不想用 git）** | GitHub 页面 → `Code` → `Download ZIP` → 解压 → 把含 `SKILL.md` 的文件夹命名为 `revo-cursor-skin-v2` → 放进对应 Agent 的技能目录 → 重启 Agent |
+
+| 平台 / Agent | git clone 命令（目录名保持 `revo-cursor-skin-v2`） |
+| --- | --- |
+| 🪟 Windows + Claude Code | `git clone https://github.com/shixintong-0508/revo-cursor-skin-v2.git "$env:USERPROFILE\.claude\skills\revo-cursor-skin-v2"` |
+| 🍎 macOS / Linux + Claude Code | `git clone https://github.com/shixintong-0508/revo-cursor-skin-v2.git ~/.claude/skills/revo-cursor-skin-v2` |
+| 💻 Codex | 目标目录换成 `%USERPROFILE%\.codex\skills\revo-cursor-skin-v2`（Windows）或 `~/.codex/skills/revo-cursor-skin-v2` |
+| 🎯 Cursor（用户级） | 目标目录换成 `%USERPROFILE%\.cursor\skills\revo-cursor-skin-v2`（Windows）或 `~/.cursor/skills/revo-cursor-skin-v2` |
+| 🧩 其他支持 `SKILL.md` 的 Agent | 放进它自己的 skills 目录，文件夹名保持 `revo-cursor-skin-v2` |
+
+> 📌 装好后重启 / 重新加载 Agent，然后直接说需求（如「用 revo-cursor-skin-v2 把这几张图做成一套 12 日系赛璐璐光标」）；Codex 里可用 `$revo-cursor-skin-v2` 调用。
+
+### 🧭 安装之后的用法
+
 | 步骤 | 做什么 | 说明 |
 | --- | --- | --- |
 | 1️⃣ | 📁 放入技能目录 | 把本目录放入所使用的 Agent 技能目录，**保持目录名与 `SKILL.md` 的 `name` 一致**（`revo-cursor-skin-v2`） |
