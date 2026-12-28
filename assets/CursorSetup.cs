@@ -12,7 +12,7 @@ internal static class CursorSetup {
     static readonly int[] Sizes = {32, 48, 64, 96, 128};
     // Windows' animated-cursor loader rejects frames with more than four images.
     static readonly int[] AniSizes = {32, 48, 64, 128};
-    const string Title = "Revo · 角色光标";
+    const string Title = "Revo · 鼠标光标个性化定制程序";
     static readonly string Package = AppDomain.CurrentDomain.BaseDirectory;
     static string Root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Revo-Cursor-Skin","v1");
     static string Backup { get { return Path.Combine(Root,"original.dat"); } }
@@ -109,7 +109,7 @@ internal static class CursorSetup {
                 if(name.Length>0&&name.Length<=80)return name;
             }
         }catch(Exception){}
-        return "Revo · 角色光标";
+        return "Revo · 鼠标光标个性化定制程序";
     }
     static string SchemeValue(Entry[] state){
         var parts=new string[Slots.Length];
